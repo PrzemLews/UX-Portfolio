@@ -383,7 +383,7 @@ export default function CaseAiTestCases() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {concepts.map((c) => (
                 <div key={c.label} className="relative">
-                  <div className={`absolute inset-0 transform translate-x-2 translate-y-2 border-4 border-[#374151] ${c.winner ? "bg-[#F09065]" : "bg-[#FFC133]"}`}></div>
+                  <div className={`absolute inset-0 transform translate-x-2 translate-y-2 border-4 border-[#374151] bg-[#FFC133]`}></div>
                   <div className="relative bg-white border-4 border-[#374151] p-5 h-full flex flex-col">
                     <div className="flex items-center justify-between mb-3 gap-2">
                       <span className="inline-block bg-[#FFC133] border-2 border-[#374151] px-2 py-0.5 text-[13px] font-bold text-[#374151]">
