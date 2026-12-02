@@ -267,13 +267,19 @@ export default function CaseAiTestCases() {
               <dl className="space-y-3 text-base">
                 {[
                   { label: "Type:", value: "Commercial project, in-house" },
-                  { label: "My Contribution:", value: "All research activities, gathering AI training data, keeping the business and development team informed on research progress, setting up the effectiveness benchmark" },
+                  { label: "My Contribution:", value: ["All research activities", "Gathering AI training data", "Keeping the business and development team informed on research progress", "Setting up the effectiveness benchmark", "Providing training and guidelines to contractors on conducting usability research"] },
                   { label: "Team composition:", value: "Business owner, product manager, AI developers, and three research contractors who ran the POC sessions" },
                   { label: "Duration:", value: "4 months" },
                 ].map((item) => (
                   <div key={item.label}>
-                    <dt className="inline font-bold text-[#374151]">{item.label} </dt>
-                    <dd className="inline text-gray-600">{item.value}</dd>
+                    <dt className="font-bold text-[#374151]">{item.label}</dt>
+                    {Array.isArray(item.value) ? (
+                      <ul className="list-disc pl-5 mt-1 space-y-1 text-gray-600">
+                        {item.value.map((v) => <li key={v}>{v}</li>)}
+                      </ul>
+                    ) : (
+                      <dd className="text-gray-600">{item.value}</dd>
+                    )}
                   </div>
                 ))}
               </dl>
