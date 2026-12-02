@@ -122,11 +122,9 @@ const surveyTopics = [
 ];
 
 const pocCriteria = [
-  "Writing style",
-  "Appropriate language",
-  "Content accuracy",
-  "Time saved vs. manual preparation",
-  "Overall satisfaction",
+  { label: "Writing style", detail: "Users rated the language quality on a scale from 0–10. The average score was compared to the 70% (avg 7/10) threshold." },
+  { label: "Content accuracy", detail: "Measured the same way as writing style — users rated how accurate the generated content was on a 0–10 scale." },
+  { label: "Time saved vs. manual preparation", detail: "Users estimated how long it would take to write the script manually, then how long to fix AI mistakes. The time saved had to reach at least 70%." },
 ];
 
 const B = "text-[#374151]"; // bold-highlight colour used throughout the vendors page
@@ -256,10 +254,10 @@ export default function CaseAiTestCases() {
               <p className="text-sm text-gray-500 italic mb-6">*Details of the product and designs have been adjusted due to NDA. The UX activities described below reflect what actually happened.</p>
               <SectionHeading className="text-[#000000]">Overview</SectionHeading>
               <p className="text-base text-gray-600 leading-relaxed">
-                The project began when business stakeholders requested a <strong className={B}>generative AI tool to prove the product could successfully utilise this technology</strong>. Starting with a technology rather than a problem statement created an unconventional research challenge, so I decided to prepare <strong className={B}>three video explainers of the most promising GenAI concepts</strong>, based on known user issues. The winning concept focused on <strong className={B}>generating test cases and scripts for software testing based on high-level requirements</strong>. Potential users included both technical and business professionals responsible for software testing tasks within the organisation.
+                The project began when business stakeholders requested a <strong className={B}>generative AI tool to prove the product could successfully incorporate this technology</strong>. Starting with a technology rather than a problem statement created an unconventional research challenge, so I decided to prepare <strong className={B}>three video explainers of the most promising GenAI concepts</strong>, based on known user issues. The winning concept focused on <strong className={B}>generating test cases and scripts for software testing based on high-level requirements</strong>. Potential users included both technical and business professionals responsible for software testing tasks within the organisation.
               </p>
               <p className="text-base text-gray-600 leading-relaxed mt-4">
-                Through <strong className={B}>11 interviews and focus groups</strong>, the research identified which idea had the highest chance of success. A <strong className={B}>survey with a broader user group</strong> then validated the concept, helped prioritise features, and recruited volunteers for beta testing. Finally, <strong className={B}>testing with about 15-16 teams</strong> confirmed that the proof of concept met <strong className={B}>all quality thresholds, set at 70%</strong>. Alongside the research, I also gathered training data for the AI model.
+                Through <strong className={B}>11 interviews and focus groups</strong>, the research identified which idea had the highest chance of success. A <strong className={B}>survey with a broader user group</strong> then validated the concept, helped prioritise features, and recruited volunteers for beta testing. Finally, <strong className={B}>testing with about 15-16 teams</strong> confirmed that the proof of concept met <strong className={B}>all quality thresholds, set at 70%</strong>. Alongside the research, I helped the developers to <strong className={B}>collect training data</strong> through my interaction with users.
               </p>
             </div>
             <div className="lg:col-span-5">
@@ -296,11 +294,12 @@ export default function CaseAiTestCases() {
           <ul className="text-base text-gray-600 leading-relaxed list-disc pl-6 space-y-2">
             <li>Identified <strong className={B}>which idea had the highest chance of success</strong> and prepared a SWOT analysis of the winning concept</li>
             <li>The team <strong className={B}>gained confidence in the idea</strong> through positive survey results and <strong className={B}>recruited many volunteers for beta testing</strong></li>
-            <li><strong className={B}>All quality thresholds (70%) were met</strong> during POC testing, validating the decision to proceed with full system development</li>
+            <li>The <strong className={B}>quality thresholds for accuracy, proper language, and time savings (70%) were met</strong> during POC testing, validating the decision to proceed with full system development</li>
           </ul>
-          <h3 className="text-[24px] font-bold text-[#374151] mb-3 mt-8">User Outcomes</h3>
+          <h3 className="text-[24px] font-bold text-[#374151] mb-3 mt-8">Value for Users</h3>
           <ul className="text-base text-gray-600 leading-relaxed list-disc pl-6 space-y-2">
             <li>Created <strong className={B}>feature prioritisation based on user preferences</strong> for input formats</li>
+            <li>Learnings on <strong className={B}>what can be improved</strong> in the solution</li>
             <li>Validated that the AI solution could <strong className={B}>save significant time compared to manual test preparation</strong></li>
           </ul>
           <h3 className="text-[24px] font-bold text-[#374151] mb-3 mt-8">My Lessons Learnt</h3>
@@ -412,11 +411,58 @@ export default function CaseAiTestCases() {
           </div>
 
           <p className="text-base text-gray-600 leading-relaxed mb-6">
-            To present these concepts compellingly, I created <strong className={B}>short video explainers</strong> that articulated the user problem, introduced the feature's value proposition, and explained how the solution would address user needs. I recruited participants from environments where people worked on these three problems, inviting them to review what we described as <strong className={B}>"cool concepts" that would benefit from their expertise</strong>.
+            To present these concepts in a way that would enable research, I created <strong className={B}>short video explainers</strong> that articulated the user problem, introduced the feature's value proposition, and explained how the solution would address user needs. I recruited participants from environments where people experienced these three problems in their work, inviting them to review what I described as <strong className={B}>„new tools" that could improve their working experience</strong>.
           </p>
           <p className="text-base text-gray-600 leading-relaxed mb-8">
-            Each session started with a discovery discussion about participants' current operations and challenges in each area - creating requirements, preparing test scripts, and managing traceability documents. After watching the videos, participants discussed each idea in detail, described step-by-step improvements, and finally <strong className={B}>picked the concept they preferred and explained why</strong>. Through these <strong className={B}>11 interviews and focus groups</strong>, we identified the idea with the highest chance of success.
+            Each session started with a discovery discussion about participants' current operations and challenges in each area - creating requirements, preparing test scripts, and managing traceability documents. After watching the videos, participants discussed each idea in detail, elaborated whether they identify with the assumed problems, described step-by-step how the ideas would improve their work in the real context, and finally <strong className={B}>picked the concept they preferred and explained why</strong>. Through these <strong className={B}>11 interviews and focus groups</strong>, I identified the idea with the highest chance of success. Next, based on the interviews, I prepared the <strong className={B}>SWOT analysis of the chosen concept</strong>. The analysis helped with generating the requirements for the tool, and deciding on the overall user flow. One of the most important finding was that <strong className={B}>users were not sure, if they are good at preparing requirements</strong>. That implies, they were not sure if they could even expect good outputs from the tool.
           </p>
+
+          {/* SWOT Diagram */}
+          <div className="mb-10">
+            <h3 className="text-[20px] font-bold text-[#374151] mb-6">SWOT Analysis - examples of findings</h3>
+            <div className="grid grid-cols-2 gap-0 border-4 border-[#374151]">
+              {/* Strengths */}
+              <div className="border-r-2 border-b-2 border-[#374151] p-6 min-h-[200px]">
+                <h4 className="text-[14px] font-bold text-[#374151] uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <span className="inline-block w-3 h-3 bg-[#FFC133] border-2 border-[#374151]" />
+                  Strengths
+                </h4>
+                <ul className="text-[14px] text-gray-500 space-y-2 list-none">
+                  <li>The tool could introduce the organisational standard for tests, which are lacking nowadays</li>
+                </ul>
+              </div>
+              {/* Weaknesses */}
+              <div className="border-l-2 border-b-2 border-[#374151] p-6 min-h-[200px]">
+                <h4 className="text-[14px] font-bold text-[#374151] uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <span className="inline-block w-3 h-3 bg-[#374151] border-2 border-[#374151]" />
+                  Weaknesses
+                </h4>
+                <ul className="text-[14px] text-gray-500 space-y-2 list-none">
+                  <li>The input for the AI tool, so the requirements quite often have poor quality anyway</li>
+                </ul>
+              </div>
+              {/* Opportunities */}
+              <div className="border-r-2 border-t-2 border-[#374151] p-6 min-h-[200px]">
+                <h4 className="text-[14px] font-bold text-[#374151] uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <span className="inline-block w-3 h-3 bg-[#FFC133] border-2 border-[#374151]" />
+                  Opportunities
+                </h4>
+                <ul className="text-[14px] text-gray-500 space-y-2 list-none">
+                  <li>If requirements fail, the other source could be informal documentation of tasks for example in Jira</li>
+                </ul>
+              </div>
+              {/* Threats */}
+              <div className="border-l-2 border-t-2 border-[#374151] p-6 min-h-[200px]">
+                <h4 className="text-[14px] font-bold text-[#374151] uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <span className="inline-block w-3 h-3 bg-[#374151] border-2 border-[#374151]" />
+                  Threats
+                </h4>
+                <ul className="text-[14px] text-gray-500 space-y-2 list-none">
+                  <li>It might be difficult to satisfy different projects with standarised output, some teams are more strict and detailed, some are more loose</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -425,10 +471,10 @@ export default function CaseAiTestCases() {
         <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16 py-16">
           <SectionHeading>{phases[1].title}</SectionHeading>
           <p className="text-base text-gray-600 leading-relaxed mb-6">
-            The second phase focused on <strong className={B}>quantifying the idea with a broader group of potential users</strong>. The survey began with a more detailed video explanation, enriched with insights from the first research phase. We wanted to understand the profile of the people who would actually use the product - specifically whether they were more technical or business-driven, as different people held responsibility for these tasks across the organisation.
+            The second phase focused on quantifying the idea with a broader group of potential users. The survey began with a more detailed video explanation, enriched with insights from the first research phase. I wanted to understand the profile of the people who would actually use the product - specifically whether they were more technical or business-driven, as different people held responsibility for these tasks across the organisation.
           </p>
           <p className="text-base text-gray-600 leading-relaxed mb-10">
-            We also invited people to <strong className={B}>sign up for early access</strong>, with the intention of recruiting participants for beta testing of the proof of concept.
+            I also invited people to sign up for early access, with the intention of recruiting participants for beta testing of the proof of concept. Additionally, thanks to the survey, we obtained user permission to train the model based on the examples of their test cases written in the past, which was highly valuable to our AI Engineering team.
           </p>
 
           <div className="relative mb-10">
@@ -449,7 +495,7 @@ export default function CaseAiTestCases() {
           </div>
 
           <p className="text-base text-gray-600 leading-relaxed mb-8">
-            The outcomes proved highly successful - <strong className={B}>many people were interested in the value proposition</strong>, we created a <strong className={B}>feature prioritisation based on preferred inputs</strong>, better understood the user profile, <strong className={B}>boosted the team's confidence</strong>, and recruited numerous volunteers for beta testing.
+            The outcomes proved big potential of the solution - many people were interested in the value proposition. Based on the answers, I created a feature prioritisation based on preferred inputs. Thanks to the survey we better understood the user profile, boosted the team's confidence, and recruited numerous volunteers for beta testing.
           </p>
         </div>
       </section>
@@ -459,26 +505,39 @@ export default function CaseAiTestCases() {
         <div className="max-w-7xl mx-auto px-8 sm:px-12 lg:px-16 py-16">
           <SectionHeading>{phases[2].title}</SectionHeading>
           <p className="text-base text-gray-600 leading-relaxed mb-6">
-            In the final research stage we built a proof of concept with a user interface that wasn't the final design, so <strong className={B}>we didn't test usability or interface design</strong>. Instead, we focused on whether <strong className={B}>what the system generated met the quality and standards our users expected</strong> - essentially experimenting to see if test scripts generated from limited user input could be meaningful. This was also an important input for the AI developers, who got more clues on how to improve the system's behaviour.
+            In the final research stage we built a proof of concept with a user interface that wasn't the final design, so this didn't test usability. Instead, I focused on whether what the system generated met the quality and standards our users expected - essentially experimenting to see if test scripts generated from limited user input could be meaningful. This was also an important input for the AI developers, who got more clues on how to improve the system's behaviour. I established 3 criteria, with their threshold and measurements:
           </p>
+          <ul className="text-base text-gray-600 leading-relaxed list-disc pl-6 space-y-3 mb-10">
+            {pocCriteria.map((c) => (
+              <li key={c.label}><strong className={B}>{c.label}</strong> — {c.detail}</li>
+            ))}
+          </ul>
+
           <p className="text-base text-gray-600 leading-relaxed mb-6">
-            I had to focus on another project during this phase, so I <strong className={B}>coordinated the research by preparing scripts, templates and guidance for three contractors</strong> who conducted the sessions on my behalf. Participants brought their own requirements and testing ideas, used the POC interface during moderated sessions to provide input and review the output, and then completed a standard form. <strong className={B}>About 15-16 teams</strong> took part.
+            Participants brought their own requirements and testing ideas, used the POC interface during moderated sessions to provide input and review the output. Then they were asked about the numbers mentioned above. About 15-16 teams took part. What is worth mentioning, I didn't facilitate all the sessions myself, as I had to focus on another project. Instead, I coordinated the research by preparing scripts, templates and guidance for three contractors who conducted the sessions on my behalf.
           </p>
           <p className="text-base text-gray-600 leading-relaxed mb-10">
-            Before testing, I <strong className={B}>set a 70% success threshold</strong> for each criterion. <strong className={B}>All thresholds were met</strong>, confirming we were ready to proceed with the full version of the system.
+            After all the sessions I calculated the average scores. <strong className={B}>All thresholds were met</strong>, confirming we were ready to proceed with the full version of the system.
           </p>
 
           <SubHeading>Quality benchmark</SubHeading>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
-            {pocCriteria.map((criterion) => (
-              <div key={criterion} className="relative">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+            {pocCriteria.map((c) => (
+              <div key={c.label} className="relative">
                 <div className="absolute inset-0 bg-[#FFC133] transform translate-x-1.5 translate-y-1.5 border-4 border-[#374151]"></div>
                 <div className="relative bg-white border-4 border-[#374151] p-4 h-full flex flex-col">
                   <span className="text-[28px] font-bold text-[#374151] leading-none mb-2">≥70%</span>
-                  <h4 className="font-bold text-[#374151] text-[14px] mb-3 leading-tight flex-1">{criterion}</h4>
-                  <span className="inline-flex items-center gap-1.5 w-fit bg-[#FFC133] border-2 border-[#374151] px-2 py-0.5 text-[12px] font-bold text-[#374151]">
-                    ✓ MET
-                  </span>
+                  <h4 className="font-bold text-[#374151] text-[14px] mb-3 leading-tight flex-1">{c.label}</h4>
+                  <div className="flex items-center gap-2">
+                    <svg viewBox="0 0 100 100" className="w-14 h-14 shrink-0" aria-hidden="true">
+                      <polygon
+                        points="50,5 64.5,14.9 81.8,18.2 85.1,35.5 95,50 85.1,64.5 81.8,81.8 64.5,85.1 50,95 35.5,85.1 18.2,81.8 14.9,64.5 5,50 14.9,35.5 18.2,18.2 35.5,14.9"
+                        fill="#FFC133" stroke="#374151" strokeWidth="4"
+                      />
+                      <path d="M 30 52 L 43 65 L 70 34" fill="none" stroke="#374151" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span className="text-[13px] font-bold text-[#374151]">Met</span>
+                  </div>
                 </div>
               </div>
             ))}
